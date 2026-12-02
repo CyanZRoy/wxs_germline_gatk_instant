@@ -34,6 +34,7 @@
 	"{{ project_name }}.dbmills_dir": "{{ dbmills_dir }}",
 	"{{ project_name }}.BIGcluster_config": "{{ BIGcluster_config }}",
 	"{{ project_name }}.MEDcluster_config": "{{ MEDcluster_config }}",
+	"{{ project_name }}.med_java_heap_gib": "{{ med_java_heap_gib }}",
 	"{{ project_name }}.fastq_screen_conf": "{{ fastq_screen_conf }}",
 	"{{ project_name }}.fastq_2": "{{ fastq_2 }}",
 	"{{ project_name }}.FASTQSCREENdocker": "{{ FASTQSCREENdocker }}",

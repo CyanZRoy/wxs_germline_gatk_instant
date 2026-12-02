@@ -12,6 +12,7 @@ task Realigner {
 	String docker	
 	String cluster_config
 	String disk_size
+	Int java_heap_gib = 24
 
 
 	command <<<
@@ -32,11 +33,11 @@ task Realigner {
 	cp -f ${Dedup_bam} "$local_work/input.bam"
 	cp -f ${Dedup_bam_index} "$local_work/input.bam.bai"
 	cd "$local_work"
-	/usr/local/jdk-1.8.0/bin/java -jar /usr/local/GenomeAnalysisTK.jar \
+	/usr/local/jdk-1.8.0/bin/java -Xmx${java_heap_gib}g -jar /usr/local/GenomeAnalysisTK.jar \
 		-T RealignerTargetCreator -R ${ref_dir}/${fasta} \
 		-nt $nt -I input.bam -known ${dbmills_dir}/${db_mills} \
 		-o ${sample_id}.IndelRealigner.intervals
-	/usr/local/jdk-1.8.0/bin/java -jar /usr/local/GenomeAnalysisTK.jar \
+	/usr/local/jdk-1.8.0/bin/java -Xmx${java_heap_gib}g -jar /usr/local/GenomeAnalysisTK.jar \
 		-T IndelRealigner -R ${ref_dir}/${fasta} -I input.bam \
 		--targetIntervals ${sample_id}.IndelRealigner.intervals \
 		-o ${sample_id}.sorted.deduped.realigned.bam

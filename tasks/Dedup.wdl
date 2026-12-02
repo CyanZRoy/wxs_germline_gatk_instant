@@ -5,6 +5,7 @@ task Dedup {
 	String docker
 	String cluster_config
 	String disk_size
+	Int java_heap_gib = 24
 
 
 	command <<<
@@ -24,7 +25,7 @@ task Dedup {
 		cp -f ${sorted_bam} "$local_work/input.bam"
 		cp -f ${sorted_bam_index} "$local_work/input.bam.bai"
 		cd "$local_work"
-		/usr/local/jdk-20.0.1/bin/java -jar /usr/local/picard.jar  MarkDuplicates \
+		/usr/local/jdk-20.0.1/bin/java -Xmx${java_heap_gib}g -XshowSettings:vm -jar /usr/local/picard.jar MarkDuplicates \
 					-I input.bam  \
 					-O ${sample_id}.sorted.deduped.bam \
 					-M ${sample_id}_dedup_metrics.txt \

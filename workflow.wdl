@@ -65,6 +65,7 @@ workflow {{ project_name }} {
 	String disk_size
 	String BIGcluster_config
 	String MEDcluster_config
+	Int med_java_heap_gib = 24
 	String SMALLcluster_config
 
 	
@@ -149,7 +150,8 @@ workflow {{ project_name }} {
 		sorted_bam_index=mapping.sorted_bam_index,
 		docker=REPLACE_SENTIEON_DOCKER,
 		disk_size=disk_size,
-		cluster_config=MEDcluster_config
+		cluster_config=MEDcluster_config,
+		java_heap_gib=med_java_heap_gib
 	}
 
 	call qualimap.qualimap as qualimap {
@@ -159,7 +161,8 @@ workflow {{ project_name }} {
 		bed=bed,
 		docker=QUALIMAPdocker,
 		disk_size=disk_size,
-		cluster_config=MEDcluster_config
+		cluster_config=MEDcluster_config,
+		java_heap_gib=med_java_heap_gib
 	}		
 
 	call deduped_Metrics.deduped_Metrics as deduped_Metrics {
@@ -172,7 +175,8 @@ workflow {{ project_name }} {
 		docker=REPLACE_SENTIEON_DOCKER,
 		interval_list=bed_to_interval_list.interval_list,
 		disk_size=disk_size,
-		cluster_config=MEDcluster_config
+		cluster_config=MEDcluster_config,
+		java_heap_gib=med_java_heap_gib
 	}
 
 	## Bam realignment doesn't support in GATK 4
@@ -186,7 +190,8 @@ workflow {{ project_name }} {
 		dbmills_dir=dbmills_dir,
 		docker=REPLACE_SENTIEON_DOCKER,
 		disk_size=disk_size,
-		cluster_config=MEDcluster_config
+		cluster_config=MEDcluster_config,
+		java_heap_gib=med_java_heap_gib
 	}
 
 	call BQSR.BQSR as BQSR{
@@ -203,7 +208,8 @@ workflow {{ project_name }} {
 		dbsnp_dir=dbsnp_dir,
 		docker=REPLACE_SENTIEON_DOCKER,
 		disk_size=disk_size,
-		cluster_config=MEDcluster_config
+		cluster_config=MEDcluster_config,
+		java_heap_gib=med_java_heap_gib
 	}
 
 	call Haplotyper.Haplotyper as Haplotyper {

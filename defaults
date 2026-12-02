@@ -31,6 +31,7 @@
 	"dbmills_dir": "oss://reference-data/GRCh38.d1.vd1/",
 	"BIGcluster_config": "ecs.u1-c1m2.8xlarge",
 	"MEDcluster_config": "ecs.c7a.4xlarge",
+	"med_java_heap_gib": "24",
 	"fastq_screen_conf": "oss://reference-data/fastq_screen_reference/fastq_screen.conf",
 	"FASTQSCREENdocker": "crpi-xvcezojsbq275htp.cn-shanghai.personal.cr.aliyuncs.com/nap_hub/fastqscreen:0.12.0",
 	"REPLACE_SENTIEON_DOCKER": "crpi-xvcezojsbq275htp.cn-shanghai.personal.cr.aliyuncs.com/nap_hub/sentieon-replaced:2.0",

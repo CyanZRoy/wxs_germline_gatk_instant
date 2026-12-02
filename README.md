@@ -92,18 +92,20 @@ samtools index -@ $(nproc) -o ${user_define_name}_${project}_${sample}.sorted.ba
 
 Qualimap and Picard Tools  are used to check the quality of BAM files. Deduplicated BAM files are used in this step.
 
+The default `MEDcluster_config` (`ecs.c7a.4xlarge`) provides 16 vCPUs and 32 GiB of RAM. `med_java_heap_gib` gives each Java command in Dedup, Qualimap, deduplicated BAM metrics, Realigner, and BQSR a maximum heap of 24 GiB by default. When changing the instance or container memory limit, adjust `med_java_heap_gib` to leave room for JVM native memory and other processes. Set it in Choppy `defaults` or pass `<workflow_name>.med_java_heap_gib` as an integer in Cromwell input JSON.
+
 #### [Qualimap](<http://qualimap.bioinfo.cipf.es/>) 2.0.0
 
 ```bash
 # BAM QC by qualimap
-qualimap bamqc -bam <bam_file> -outformat PDF:HTML -nt <threads> -outdir <output_directory> --java-mem-size=32G 
+qualimap bamqc -bam <bam_file> -outformat PDF:HTML -nt <threads> -outdir <output_directory> --java-mem-size=24G
 ```
 
 ####[Picard](https://github.com/broadinstitute/picard/):v3.0.0
 
 ```bash
 # Remove duplicates
-java -jar /usr/local/picard.jar  MarkDuplicates -I ${sorted_bam} -O ${sample}.sorted.deduped.bam -M ${sample}_dedup_metrics.txt --REMOVE_DUPLICATES
+java -Xmx24g -jar /usr/local/picard.jar MarkDuplicates -I ${sorted_bam} -O ${sample}.sorted.deduped.bam -M ${sample}_dedup_metrics.txt --REMOVE_DUPLICATES
 # Building an index for the sorted and deduplicated bam file			
 samtools index -@ $(nproc) -o  ${sample}.sorted.deduped.bam.bai  ${sample}.sorted.deduped.bam
 ```

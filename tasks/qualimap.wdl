@@ -6,6 +6,7 @@ task qualimap {
 	String docker
 	String cluster_config
 	String disk_size
+	Int java_heap_gib = 24
 
 	command <<<
 		set -o pipefail
@@ -33,7 +34,7 @@ task qualimap {
 		fi
 
 		
-		/opt/qualimap/qualimap bamqc -bam input.bam $INTERVAL -outformat PDF:HTML -nt $nt -outdir ${sample_id} --java-mem-size=60G
+		/opt/qualimap/qualimap bamqc -bam input.bam $INTERVAL -outformat PDF:HTML -nt $nt -outdir ${sample_id} --java-mem-size=${java_heap_gib}G
 
 		tar -zcvf ${sample_id}_qualimap.tar.gz ${sample_id}
 		cp -f ${sample_id}_qualimap.tar.gz "$call_dir/"

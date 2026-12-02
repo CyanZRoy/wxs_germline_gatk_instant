@@ -14,6 +14,7 @@ task BQSR {
 	String docker
 	String cluster_config
 	String disk_size
+	Int java_heap_gib = 24
 
 	
 	command <<<
@@ -42,7 +43,7 @@ task BQSR {
             INTERVAL=""
         fi
 
-        /usr/local/gatk-4.4.0.0/gatk BaseRecalibrator \
+        /usr/local/gatk-4.4.0.0/gatk --java-options "-Xmx${java_heap_gib}g" BaseRecalibrator \
             -R ${ref_dir}/${fasta} \
             -I input.bam \
 			$INTERVAL \
@@ -50,7 +51,7 @@ task BQSR {
             --known-sites ${db_mills} \
             -O ${sample_id}_recal_data.table
 
-        /usr/local/gatk-4.4.0.0/gatk ApplyBQSR \
+        /usr/local/gatk-4.4.0.0/gatk --java-options "-Xmx${java_heap_gib}g" ApplyBQSR \
             -R ${ref_dir}/${fasta} \
             -I input.bam \
 			$INTERVAL \
