@@ -224,10 +224,18 @@ workflow {{ project_name }} {
 		cluster_config=MEDcluster_config
 	}
 
+	call filter_vcf.filter_vcf as filter_vcf {
+		input:
+		vcf=Haplotyper.vcf,
+		docker=BEDTOOLSdocker,
+		bed=bed_to_interval_list.filtered_bed,
+		cluster_config=SMALLcluster_config,
+		disk_size=disk_size
+	}
 
 	call ANNOVAR.ANNOVAR as ANNOVAR {
 		input:
-		vcf=Haplotyper.vcf,
+		vcf=filter_vcf.filtered_vcf,
 		hg=hg,
 		annovar_database=annovar_database,
 		docker=annovar_docker,
@@ -235,14 +243,4 @@ workflow {{ project_name }} {
 		disk_size=disk_size
 	}
 
-	if (defined(bed_to_interval_list.filtered_bed)) {
-		call filter_vcf.filter_vcf as filter_vcf {
-			input:
-			vcf=ANNOVAR.multianno_vcf,
-			docker=BEDTOOLSdocker,
-			bed=bed_to_interval_list.filtered_bed,
-			cluster_config=SMALLcluster_config,
-			disk_size=disk_size			
-		}
-	}
 }

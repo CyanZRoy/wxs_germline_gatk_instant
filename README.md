@@ -123,6 +123,17 @@ deepvariant/bin/run_deepvariant --model_type=WES --ref=${ref_dir}/${fasta} --rea
 gatk IndexFeatureFile -I ${sample}_hc.vcf -O ${sample}_hc.vcf.idx
 ```
 
+#### VCF outputs and annotation
+
+For both WES and WGS, `filter_vcf` runs between DeepVariant and ANNOVAR. It keeps only records with `FILTER=PASS` on chr1–chr22, chrX, chrY or chrM. Chromosome names must match exactly, including the `chr` prefix. It applies no extra QUAL, DP, GQ or VAF thresholds. Headers retain the original contig and FILTER definitions.
+
+| File | Use |
+| --- | --- |
+| `<sample>_hc.vcf` | Raw DeepVariant output, including reference calls |
+| `<sample>_hc.filtered.vcf` | Unannotated VCF for delivery and input to ANNOVAR |
+| `<sample>_hc.target.filtered.vcf` | Unannotated subset overlapping the retained targets, only when a BED is supplied |
+| `<sample>_hc.filtered.<hg>_multianno.vcf` | ANNOVAR output for the full filtered VCF, where `<hg>` is `hg19` or `hg38` |
+
 ### 5. Variants Calling QC
 
 ![performance](./pictures/performance.png)

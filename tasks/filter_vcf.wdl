@@ -16,20 +16,19 @@
 		}
 		trap copy_task_logs EXIT
 		local_work=$(mktemp -d /tmp/filtervcf.XXXXXX)
-		cp -f ${vcf} "$local_work/input.vcf"
-		if [ ${bed} ]; then cp -f ${bed} "$local_work/input.bed"; fi
+		cp -f "${vcf}" "$local_work/input.vcf"
+		if [ -n "${bed}" ]; then cp -f "${bed}" "$local_work/input.bed"; fi
 		cd "$local_work"
 		grep '^#' input.vcf > header
-		# DeepVariant marks reference calls in the FILTER column.
-		awk -F '\t' '!/^#/ && $7 !~ /(^|;)RefCall(;|$)/' input.vcf > body
-		grep -w '^chr1\|^chr2\|^chr3\|^chr4\|^chr5\|^chr6\|^chr7\|^chr8\|^chr9\|^chr10\|^chr11\|^chr12\|^chr13\|^chr14\|^chr15\|^chr16\|^chr17\|^chr18\|^chr19\|^chr20\|^chr21\|^chr22\|^chrX' body > body.filtered || true
+		# Match the entire chromosome name to exclude alternate and random contigs.
+		awk -F '\t' '$1 ~ /^chr([1-9]|1[0-9]|2[0-2]|X|Y|M)$/ && $7 == "PASS"' input.vcf > body.filtered
 		cat header body.filtered > ${sample_id}.filtered.vcf
-		if [ ${bed} ];then
+		if [ -f input.bed ]; then
 			/opt/ccdg/bedtools-2.27.1/bin/bedtools intersect -a ${sample_id}.filtered.vcf -b input.bed > body.bed.filtered
 			cat header body.bed.filtered > ${sample_id}.target.filtered.vcf
+			cp -f ${sample_id}.target.filtered.vcf "$call_dir/"
 		fi
 		cp -f ${sample_id}.filtered.vcf "$call_dir/"
-		if [ ${bed} ]; then cp -f ${sample_id}.target.filtered.vcf "$call_dir/"; fi
 	>>>
 
 	runtime {

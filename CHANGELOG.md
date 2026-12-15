@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 
+- Moved VCF filtering before ANNOVAR for WES and WGS. The unannotated `*_hc.filtered.vcf` now supplies ANNOVAR with only `FILTER=PASS` calls on chr1–chr22, chrX, chrY and chrM. A BED also produces `*_hc.target.filtered.vcf`. Annotation filenames now start with `*_hc.filtered.`.
 - Filter BED targets once in `bed_to_interval_list` using the sequence dictionary and FASTA index. Log counts and missing contigs, reject empty results, and use the retained BED for Picard, Qualimap, BQSR, model selection, and VCF filtering.
 - Skip target preparation and target VCF filtering without a BED. Made the hybrid selection metrics output optional because WGS runs skip CollectHsMetrics.
 
