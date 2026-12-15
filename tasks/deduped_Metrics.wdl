@@ -72,6 +72,6 @@ task deduped_Metrics {
 		File deduped_is_metrics = "${sample_id}_deduped_is_metrics.txt"
 		File deduped_QualityYield = "${sample_id}_deduped_QualityYield.txt"
 		File deduped_wgsmetrics = "${sample_id}_deduped_WgsMetricsAlgo.txt"
-		File deduped_hsmetrics = "${sample_id}_deduped_HsMetricAlgo.txt"
+		File? deduped_hsmetrics = "${sample_id}_deduped_HsMetricAlgo.txt"
 	}
 }

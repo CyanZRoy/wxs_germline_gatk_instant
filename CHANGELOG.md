@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15
+
+- Filter BED targets once in `bed_to_interval_list` using the sequence dictionary and FASTA index. Log counts and missing contigs, reject empty results, and use the retained BED for Picard, Qualimap, BQSR, model selection, and VCF filtering.
+- Skip target preparation and target VCF filtering without a BED. Made the hybrid selection metrics output optional because WGS runs skip CollectHsMetrics.
+
+## 2026-12-14
+
+- Enabled `DROP_MISSING_CONTIGS=true` in Picard BedToIntervalList to skip BED intervals on contigs absent from the supplied dictionary. Other tasks still use the original BED.
+
 ## 2026-12-02
 
 - Added the shared, configurable 24 GiB maximum Java heap for Dedup, Qualimap, deduplicated BAM metrics, Realigner, and BQSR on the default 32 GiB instance. Qualimap previously allowed up to 60 GiB. Dedup now prints the effective maximum heap at JVM startup.

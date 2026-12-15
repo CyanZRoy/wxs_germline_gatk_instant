@@ -69,7 +69,7 @@ workflow {{ project_name }} {
 	String SMALLcluster_config
 
 	
-	if (bed!= "") {
+	if (defined(bed) && bed != "") {
 		call bed_to_interval_list.bed_to_interval_list as bed_to_interval_list {
 			input:
 			bed=bed,
@@ -158,7 +158,7 @@ workflow {{ project_name }} {
 		input:
 		bam=Dedup.Dedup_bam,
 		bai=Dedup.Dedup_bam_index,
-		bed=bed,
+		bed=bed_to_interval_list.filtered_bed,
 		docker=QUALIMAPdocker,
 		disk_size=disk_size,
 		cluster_config=MEDcluster_config,
@@ -169,7 +169,7 @@ workflow {{ project_name }} {
 		input:
 		fasta=fasta,
 		ref_dir=ref_dir,
-		bed=bed,
+		bed=bed_to_interval_list.filtered_bed,
 		Dedup_bam=Dedup.Dedup_bam,
 		Dedup_bam_index=Dedup.Dedup_bam_index,
 		docker=REPLACE_SENTIEON_DOCKER,
@@ -200,7 +200,7 @@ workflow {{ project_name }} {
 		ref_dir=ref_dir,
 		realigned_bam=Realigner.realigner_bam,
 		realigned_bam_index=Realigner.realigner_bam_index,
-		bed=bed,
+		bed=bed_to_interval_list.filtered_bed,
 		interval_padding=interval_padding,
 		db_mills=db_mills,
 		dbmills_dir=dbmills_dir,
@@ -218,7 +218,7 @@ workflow {{ project_name }} {
 		ref_dir=ref_dir,
 		recaled_bam=BQSR.recaled_bam,
 		recaled_bam_index=BQSR.recaled_bam_index,
-		bed=bed,
+		bed=bed_to_interval_list.filtered_bed,
 		docker=DEEPVARIANT_DOCKER,
 		disk_size=disk_size,
 		cluster_config=MEDcluster_config
@@ -235,12 +235,12 @@ workflow {{ project_name }} {
 		disk_size=disk_size
 	}
 
-	if (bed!= "") {
+	if (defined(bed_to_interval_list.filtered_bed)) {
 		call filter_vcf.filter_vcf as filter_vcf {
 			input:
 			vcf=ANNOVAR.multianno_vcf,
 			docker=BEDTOOLSdocker,
-			bed=bed,
+			bed=bed_to_interval_list.filtered_bed,
 			cluster_config=SMALLcluster_config,
 			disk_size=disk_size			
 		}
